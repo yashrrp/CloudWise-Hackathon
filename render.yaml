@@ -1,0 +1,24 @@
+# Render Blueprint for the CloudWise API (free web service).
+# Use: Render Dashboard -> New -> Blueprint -> pick this repository.
+# Values marked sync: false are entered in the Render dashboard and are never stored in Git.
+services:
+  - type: web
+    name: cloudwise-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false # MongoDB Atlas M0 connection string, e.g. mongodb+srv://user:pass@cluster.mongodb.net/cloudwise
+      - key: CORS_ORIGIN
+        sync: false # Your Vercel URL, e.g. https://cloudwise.vercel.app (comma separated if more than one)
+      - key: ROLL_NO
+        sync: false # Your full university roll number, returned by GET /health
+      - key: COMMIT_SHA
+        sync: false # Optional: Render sets RENDER_GIT_COMMIT automatically, so /health already reports the commit
